@@ -646,48 +646,11 @@ body.redesign ul li a:hover {
     aspect-ratio: 4 / 3;
 }
 
-/* Minor Bloom: a wide tile across the top, the line of light on the app's own deep
-   aubergine, with light text; it links out to the essay */
-.rd-work.rd-work--archive .rd-work__item--bloom {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 5;
-    --tile-bg: #100f15;
-    --label-color: #eef0f4;
-    background: var(--tile-bg);
-}
-
-.rd-work__item--bloom .rd-work__text {
-    top: 20px;
-    left: 22px;
-    bottom: auto;
-    z-index: 1;
-    font-family: var(--rd-small-font);
-    font-size: 14px;
-}
-
-.rd-work__item--bloom .rd-work__note {
-    opacity: 0.75;
-}
-
-.rd-work__item--bloom .rd-work__cover {
-    transition: transform 0.9s cubic-bezier(0.16, 0.8, 0.3, 1);
-}
-
-.rd-work__item--bloom:hover .rd-work__cover,
-.rd-work__item--bloom:focus-visible .rd-work__cover {
-    transform: scale(1.03);
-}
-
-@media (max-width: 760px) {
-    .rd-work.rd-work--archive .rd-work__item--bloom {
-        aspect-ratio: 4 / 3;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .rd-work__item--bloom .rd-work__cover {
-        transition: none;
-    }
+/* Minor Bloom: the app in the minimal browser, on a pale plum (its aubergine, lightened) */
+.rd-work__item--bloom {
+    --tile-bg: #ebe3ea;
+    --subject-width: 80%;
+    --subject-bottom: -14%;
 }
 
 /* ShopHopper: the curated home screen in the minimal phone, on a soft peach */
@@ -808,7 +771,8 @@ body.redesign ul li a:hover {
     --subject-bottom: -64%;
 }
 
-.rd-work--archive .rd-work__item--noggn {
+.rd-work--archive .rd-work__item--noggn,
+.rd-work--archive .rd-work__item--bloom {
     --subject-width: 66%;
     --subject-bottom: -18%;
 }
@@ -831,7 +795,8 @@ body.redesign ul li a:hover {
         --subject-height: 128%;
         --subject-bottom: -60%;
     }
-    .rd-work--archive .rd-work__item--noggn {
+    .rd-work--archive .rd-work__item--noggn,
+    .rd-work--archive .rd-work__item--bloom {
         --subject-width: 104%;
         --subject-bottom: -30%;
     }
