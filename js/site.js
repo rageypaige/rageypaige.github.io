@@ -3,6 +3,18 @@
    Pages opt in to the entrance by having the .anim class on <html>, set by a
    one-line script in the head when the visitor hasn't asked for reduced motion. */
 
+// case studies: swap a few straight dividers for the hand-drawn line
+(() => {
+  const rule = () => {
+    const d = document.createElement('div');
+    d.className = 'line line--rule';
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<svg class="rule" viewBox="0 0 1109 14" preserveAspectRatio="none"><path fill="currentColor"/><path fill="currentColor"/></svg>';
+    return d;
+  };
+  document.querySelectorAll('.rd-cs-meta, .rd-cs-next').forEach((el) => el.before(rule()));
+})();
+
 // entrance + reveal-on-scroll
 (() => {
   const root = document.documentElement;

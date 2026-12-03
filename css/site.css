@@ -126,7 +126,18 @@ body.redesign::after { display: none; } /* the film grain belonged to the old lo
 .rd-cs-main .rd-cs-question::before { content: ''; display: block; width: 40px; height: 1.5px; margin-bottom: 18px; background: var(--ink); }
 .rd-cs-main .rd-cs-cite { margin-left: 0; font-size: 14px; color: var(--ink); opacity: .75; }
 
-.rd-cs-next { margin-top: clamp(120px, 14vw, 180px); padding-bottom: 0; }
+.rd-cs-next { margin-top: 0; padding-bottom: 0; }
+
+/* the hand-drawn line stands in for the straight rule above the details and "Next project" */
+.line--rule { height: 14px; margin-top: 48px; }
+.line--rule + .rd-cs-meta { margin-top: 0; border-top: 0; padding-top: 28px; }
+.line--rule:has(+ .rd-cs-next) { margin-top: clamp(120px, 14vw, 180px); }
+.line--rule + .rd-cs-next { border-top: 0; padding-top: 28px; }
+
+/* quieter "moments": pull quotes and results sit on a soft tile */
+.rd-cs-main .rd-cs-question { background: var(--tile); border-radius: 9px; padding: clamp(28px, 3vw, 40px) clamp(24px, 3vw, 44px); }
+.rd-cs-main .rd-cs-question + .rd-cs-cite { margin-top: 12px; }
+.rd-cs-cards > div:has(.rd-cs-stat) { background: var(--tile); border-top: 0; border-radius: 9px; padding: 22px 22px 24px; }
 .rd-cs-next a { font-family: var(--serif); font-size: clamp(36px, 4vw, 56px); line-height: 1.05; color: var(--ink); }
 .rd-cs-next a:hover { opacity: 1; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
 
