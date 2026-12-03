@@ -1,0 +1,161 @@
+/* Shared site behaviour: the nav's entrance, scroll-in reveals, the hand-drawn
+   lines and the cats who walk them, and the footer's copy-email button.
+   Pages opt in to the entrance by having the .anim class on <html>, set by a
+   one-line script in the head when the visitor hasn't asked for reduced motion. */
+
+// entrance + reveal-on-scroll
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('anim')) return;
+  document.querySelectorAll('.site-nav > *').forEach((el, i) => el.style.setProperty('--i', i));
+  const go = () => root.classList.add('go');
+  Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 500))]).then(() => requestAnimationFrame(go));
+  document.querySelectorAll('.foot-hi, .foot-col, .foot-bar').forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', i * 80 + 'ms'); });
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  document.querySelectorAll('.rv, .line').forEach((el) => io.observe(el));
+})();
+
+// draw each hand-drawn line at its real width: a wandering pen stroke that swells and thins,
+// lifted once part-way and restarted, the way a line drawn by hand usually is
+(() => {
+  const svgs = [...document.querySelectorAll('svg.rule')];
+  const MID = 7;
+  function stroke(x0, x1, yOf, wOf) {
+    const top = [], bot = [];
+    for (let x = x0; x <= x1; x += 4) {
+      const e = Math.min(1, (x - x0) / 14, (x1 - x) / 22);             // taper: blunt start, thinner tail
+      const hw = wOf(x) * (0.45 + 0.55 * Math.sqrt(Math.max(0, e))) / 2;
+      top.push([x, yOf(x) - hw]); bot.push([x, yOf(x) + hw]);
+    }
+    const pts = top.concat(bot.reverse());
+    let d = `M${pts[0][0]} ${pts[0][1].toFixed(2)}`;
+    for (let i = 1; i < pts.length; i++) {                              // smooth through midpoints
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
+      d += ` Q${ax} ${ay.toFixed(2)} ${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2).toFixed(2)}`;
+    }
+    return d + 'Z';
+  }
+  function draw() {
+    svgs.forEach((svg, k) => {
+      const w = Math.max(100, Math.round(svg.getBoundingClientRect().width));
+      let seed = 6199 + k * 101; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+      // hand jitter: random heights every 34px, eased between so there are no kinks
+      const jit = []; for (let i = 0; i <= (w + 320) / 34 + 2; i++) jit.push(rnd() * 2.2);
+      const J = (x) => { const f = x / 34, i = Math.floor(f), t = (1 - Math.cos((f - i) * Math.PI)) / 2; return jit[i] * (1 - t) + jit[i + 1] * t; };
+      const wave = (x) => 2.2 * Math.sin(x / 170 + k * 2) + 1.5 * Math.sin(x / 61 + 1.7);
+      const width = (x) => Math.max(0.9, 1.5 + 0.4 * Math.sin(x / 83 + k) + 0.25 * Math.sin(x / 29 + 2));
+      const lift = Math.round(w * (0.58 + 0.08 * k));                  // where the pen lifts
+      const yA = (x) => MID + wave(x) + J(x);
+      const yB = (x) => MID + 0.7 + wave(x) * 0.92 + J(x + 300) * 0.9;
+      svg.setAttribute('viewBox', `0 0 ${w} 14`);
+      const [pa, pb] = svg.querySelectorAll('path');
+      pa.setAttribute('d', stroke(2, lift + 7, yA, width));
+      pb.setAttribute('d', stroke(lift - 5, w - 2, yB, (x) => width(x) * 0.9));
+      svg._yAt = (x) => (x < lift + 1 ? yA(x) : yB(x)) - MID;            // so the cat can stand on it
+    });
+  }
+  draw(); addEventListener('resize', draw);
+})();
+
+// the cat's lines "boil" a little, like a hand-drawn animation redrawn each frame
+function boil(cat) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let seed = 4242; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+  const items = [...cat.querySelectorAll('path, circle')].map((el) => {
+    if (el.tagName === 'circle') {
+      const base = ['cx', 'cy', 'r'].map((a) => +el.getAttribute(a));
+      return { el, frames: [0, 1, 2].map((f) => f === 0 ? base : [base[0] + rnd() * 0.5, base[1] + rnd() * 0.5, base[2] * (1 + rnd() * 0.25)]) };
+    }
+    const d = el.getAttribute('d');
+    return { el, frames: [0, 1, 2].map((f) => f === 0 ? d : d.replace(/-?\d+(\.\d+)?/g, (n) => (+n + rnd() * 0.55).toFixed(2))) };
+  });
+  let f = 0;
+  setInterval(() => {
+    f = (f + 1) % 3;
+    items.forEach(({ el, frames }) => {
+      const v = frames[f];
+      if (el.tagName === 'circle') { el.setAttribute('cx', v[0].toFixed(2)); el.setAttribute('cy', v[1].toFixed(2)); el.setAttribute('r', v[2].toFixed(2)); }
+      else el.setAttribute('d', v);
+    });
+  }, 150);
+}
+
+// a cat that walks along a line toward wherever target() says
+function walker(line, cat, target, maxSpeed) {
+  const part = (n) => cat.querySelector(`[data-part="${n}"]`);
+  const legA = part('legA'), legB = part('legB'), armL = part('armL'), armR = part('armR'), upper = part('upper');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CAT_W = 25, START = 6;
+  let x = 0, dist = 0, facing = 1, idle = 0, waved = false, waveT = -1;
+  const track = () => line.clientWidth - CAT_W - START;
+  const tail = cat.querySelector('[data-part="tail"]');
+  function pose(phase, moving, t) {
+    const swing = moving ? Math.sin(phase) : 0;
+    legA.setAttribute('transform', `rotate(${(swing * 22).toFixed(2)} 12.5 31.4)`);
+    legB.setAttribute('transform', `rotate(${(-swing * 22).toFixed(2)} 12.5 31.4)`);
+    let l = swing * 9, r = swing * 9;
+    if (waveT >= 0) { const w = (t - waveT) / 1500; if (w < 1) r = -66 + Math.sin(w * Math.PI * 6) * 14; else waveT = -1; }
+    armL.setAttribute('transform', `rotate(${l.toFixed(2)} 12.5 23.4)`);
+    armR.setAttribute('transform', `rotate(${r.toFixed(2)} 12.5 23.4)`);
+    tail.setAttribute('transform', `rotate(${(Math.sin(t / (moving ? 160 : 700)) * (moving ? 7 : 4)).toFixed(2)} 12.8 31.4)`);
+    upper.setAttribute('transform', `translate(0 ${(moving ? Math.abs(Math.cos(phase)) * -1 : 0).toFixed(2)})`);
+  }
+  function frame(t) {
+    const goal = Math.max(0, Math.min(track(), target(track()))), prev = x;
+    let step = (goal - x) * (still ? 1 : 0.14);
+    if (maxSpeed && !still) step = Math.max(-maxSpeed, Math.min(maxSpeed, step));
+    x += step; if (Math.abs(goal - x) < 0.05) x = goal;
+    const dx = x - prev;
+    if (Math.abs(dx) > 0.02) { facing = dx > 0 ? 1 : -1; idle = 0; } else idle++;
+    dist += Math.abs(dx);
+    const rule = line.querySelector('svg.rule'), lift = rule && rule._yAt ? rule._yAt(START + x + 12.5) : 0;
+    cat.style.transform = `translate(${x.toFixed(2)}px, ${lift.toFixed(2)}px) scaleX(${facing})`;
+    if (!still && x >= track() - 0.5 && !waved) { waved = true; waveT = t; }
+    if (x < track() - 40) waved = false;
+    pose(dist / 7, !still && idle < 4, t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  boil(cat);
+}
+
+// footer: the cat strolls over to wherever your pointer is
+(() => {
+  if (!document.getElementById('line2')) return;
+  const foot = document.querySelector('.site-foot'), line = document.getElementById('line2');
+  let want = null;
+  const setFrom = (e) => { const r = line.getBoundingClientRect(); want = e.clientX - r.left - 12; };
+  foot.addEventListener('pointermove', setFrom);
+  foot.addEventListener('pointerdown', setFrom);
+  walker(line, document.getElementById('cat2'), (track) => want === null ? track * 0.5 : want, 2.2);
+})();
+
+// copy email
+(() => {
+  const btn = document.getElementById('copy'), label = document.getElementById('copyLabel'), status = document.getElementById('copyStatus');
+  btn.addEventListener('click', async () => {
+    const email = btn.dataset.email;
+    try { await navigator.clipboard.writeText(email); label.textContent = 'Copied!'; status.textContent = 'Email address copied'; }
+    catch (e) { location.href = 'mailto:' + email; return; }
+    setTimeout(() => { label.textContent = 'Copy email'; status.textContent = ''; }, 1800);
+  });
+  document.getElementById('toTop').addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+})();
+
+// copy email, and back to top
+(() => {
+  const btn = document.getElementById('copy');
+  if (btn) {
+    const label = document.getElementById('copyLabel'), status = document.getElementById('copyStatus');
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.email;
+      try { await navigator.clipboard.writeText(email); label.textContent = 'Copied!'; status.textContent = 'Email address copied'; }
+      catch (e) { location.href = 'mailto:' + email; return; }
+      setTimeout(() => { label.textContent = 'Copy email'; status.textContent = ''; }, 1800);
+    });
+  }
+  const top = document.getElementById('toTop');
+  if (top) top.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+})();
