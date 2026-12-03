@@ -25,7 +25,7 @@
   document.querySelectorAll('.foot-hi, .foot-col, .foot-bar').forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', i * 80 + 'ms'); });
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }), { rootMargin: '0px 0px -4% 0px', threshold: 0 });
   document.querySelectorAll('.rv, .line').forEach((el) => io.observe(el));
 })();
 
@@ -142,18 +142,6 @@ function walker(line, cat, target, maxSpeed) {
   foot.addEventListener('pointermove', setFrom);
   foot.addEventListener('pointerdown', setFrom);
   walker(line, document.getElementById('cat2'), (track) => want === null ? track * 0.5 : want, 2.2);
-})();
-
-// copy email
-(() => {
-  const btn = document.getElementById('copy'), label = document.getElementById('copyLabel'), status = document.getElementById('copyStatus');
-  btn.addEventListener('click', async () => {
-    const email = btn.dataset.email;
-    try { await navigator.clipboard.writeText(email); label.textContent = 'Copied!'; status.textContent = 'Email address copied'; }
-    catch (e) { location.href = 'mailto:' + email; return; }
-    setTimeout(() => { label.textContent = 'Copy email'; status.textContent = ''; }, 1800);
-  });
-  document.getElementById('toTop').addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 })();
 
 // copy email, and back to top

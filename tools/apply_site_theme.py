@@ -30,8 +30,8 @@ def theme(html, page):
     nav = NAV.replace(f'href="{page}"', f'href="{page}" aria-current="page"')
     html, n = re.subn(r'<nav class="rd-nav[^"]*"[^>]*>.*?</nav>', lambda m: nav, html, count=1, flags=re.S)
     assert n == 1, 'no nav found'
-    html, n = re.subn(r'<footer class="rd-footer">.*?</footer>', lambda m: FOOTER, html, count=1, flags=re.S)
-    assert n == 1, 'no footer found'
+    # pages without a footer (Film is one full-screen canvas) keep going without one
+    html = re.sub(r'<footer class="rd-footer">.*?</footer>', lambda m: FOOTER, html, count=1, flags=re.S)
     for old in ['js/cursor.js', 'js/cat-garden.js']:
         html = re.sub(r'\s*<script src="' + re.escape(old) + r'"[^>]*></script>', '', html)
     html = html.replace('</body>', '    <script src="js/site.js" defer></script>\n</body>', 1)

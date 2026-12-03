@@ -145,3 +145,83 @@ body.redesign::after { display: none; } /* the film grain belonged to the old lo
     .rd-cs-section h2 { font-size: 30px; }
     .rd-cs-section p, .rd-cs-section li { font-size: 17px; }
 }
+
+/* ============================================
+   ABOUT: the same three columns, set larger in the new type
+   ============================================ */
+.rd-about { grid-template-columns: minmax(220px, 360px) minmax(0, 600px) 220px; column-gap: clamp(40px, 5vw, 72px); min-height: 0; align-content: start; padding: clamp(64px, 9vw, 120px) var(--gutter) 0; }
+.rd-about__portrait img { border-radius: 9px; }
+.rd-about__portrait figcaption { font-family: var(--sans); font-weight: 300; font-size: 14px; color: var(--ink); opacity: .75; margin-top: 12px; }
+.rd-about__kicker, .rd-about__rows dt, .rd-about__facts dt { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; }
+.rd-about__kicker { margin-bottom: 14px; }
+.rd-about__title { font-family: var(--serif); font-size: clamp(40px, 4.2vw, 60px); line-height: 1.05; letter-spacing: 0; }
+.rd-about__intro { font-weight: 300; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; letter-spacing: 0; margin-top: 20px; }
+.rd-about__rows { margin-top: 36px; }
+.rd-about__rows > div { grid-template-columns: 140px minmax(0, 1fr); padding: 14px 0; border-top-color: var(--rule); }
+.rd-about__rows > div:last-child, .rd-about__facts > div:last-child { border-bottom-color: var(--rule); }
+.rd-about__rows dt { line-height: 1.9; }
+.rd-about__rows dd, .rd-about__facts dd { font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.5; }
+.rd-about__facts > div { padding: 12px 0; border-top-color: var(--rule); }
+.rd-about__side { padding-top: 34px; }
+.rd-about__links li { font-family: var(--sans); font-size: 17px; font-weight: 300; }
+.rd-about a { font-weight: 400; color: var(--ink); }
+@media (max-width: 1000px) { .rd-about { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); } }
+@media (max-width: 640px) { .rd-about { padding-top: 48px; } .rd-about__rows > div { grid-template-columns: 112px minmax(0, 1fr); } }
+
+/* ============================================
+   SIDE QUESTS: a header like the case studies, then the homepage's grid
+   ============================================ */
+.rd-archive { max-width: 1400px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) var(--gutter) 0; }
+.rd-more__label { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; margin: 0 0 14px; }
+.rd-archive__title { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.05; letter-spacing: 0; color: var(--ink); max-width: 16em; }
+.rd-archive__title em { font-style: italic; }
+.rd-archive__intro { font-family: var(--sans); font-weight: 300; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; color: var(--ink); margin: 20px 0 clamp(48px, 6vw, 72px); }
+.rd-work.rd-work--archive { max-width: 1400px; margin: 0 auto; padding: 0 var(--gutter); gap: clamp(28px, 3.5vw, 48px) clamp(16px, 3.5vw, 45px); }
+.rd-work--archive .rd-work__item { --tile-bg: var(--tile); aspect-ratio: auto; display: flex; flex-direction: column; gap: 12px; overflow: visible; color: var(--ink); }
+.rd-work--archive .rd-work__item::after { display: none; }
+.rd-work--archive .rd-work__media { order: 1; flex: none; aspect-ratio: 1092 / 662; border-radius: 9px; }
+.rd-work--archive .rd-work__item--glow .rd-work__text { order: 2; position: static; flex-direction: row; justify-content: space-between; gap: 16px; font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 1.4; color: var(--ink); }
+.rd-work--archive .rd-work__label { font-weight: 400; }
+.rd-work--archive .rd-work__note { opacity: .8; text-align: right; }
+.rd-work--archive .rd-work__item:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; border-radius: 9px; }
+@media (max-width: 760px) {
+    .rd-work.rd-work--archive { grid-template-columns: minmax(0, 1fr); }
+    .rd-work--archive .rd-work__item { aspect-ratio: auto; }
+    .rd-work--archive .rd-work__item--glow .rd-work__text { flex-direction: column; gap: 2px; }
+    .rd-work--archive .rd-work__note { text-align: left; }
+}
+
+/* ============================================
+   FILM: the nav, a serif title line, then the photo canvas
+   ============================================ */
+.rd-film-top { border-bottom: 0; padding-bottom: 6px; }
+.rd-film-header { padding: 22px var(--gutter) 14px; gap: 4px 18px; }
+.rd-film-header .rd-film-eyebrow, .rd-film-hint { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; }
+.rd-film-title { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; color: var(--ink); letter-spacing: 0; text-transform: none; }
+.rd-film-organize { font-family: var(--sans); font-weight: 400; font-size: 14px; color: var(--ink); }
+div.rd-film-ph { background: var(--tile); color: var(--ink); }
+
+/* ============================================
+   PASSWORD PAGES: the lock screen and the public preview above it
+   ============================================ */
+.rd-lock__cat { font-family: var(--sans); color: var(--ink); }
+.rd-lock__title { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; color: var(--ink); letter-spacing: 0; }
+.rd-lock__title em { font-style: italic; }
+.rd-lock__note { font-family: var(--sans); font-weight: 300; font-size: 17px; color: var(--ink); }
+.rd-lock__note a { color: var(--ink); font-weight: 400; }
+.rd-lock__label { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; }
+.rd-lock__row { border-bottom-color: var(--ink); }
+.rd-lock__input { font-family: var(--sans); font-weight: 300; font-size: 18px; color: var(--ink); background: transparent; }
+.rd-lock__button { font-family: var(--sans); font-weight: 400; font-size: 15px; color: var(--bg); background: var(--ink); border-radius: 999px; padding: 10px 18px; margin-bottom: 8px; }
+.rd-lock__message { font-family: var(--sans); font-size: 14px; color: var(--ink); }
+.rd-lock.is-wrong .rd-lock__message { color: var(--ink); font-weight: 400; }
+.rd-teaser { max-width: 760px; padding-top: clamp(64px, 9vw, 120px); }
+.rd-teaser__stats { border-top: 0; padding-top: 0; gap: 16px; }
+.rd-teaser__stats div { background: var(--tile); border-radius: 9px; padding: 20px 20px 22px; }
+.rd-teaser__stats dt { font-family: var(--serif); font-size: 40px; color: var(--ink); }
+.rd-teaser__stats dd { font-family: var(--sans); font-weight: 300; font-size: 15px; color: var(--ink); }
+.rd-lock--after-teaser { border-top-color: var(--rule); }
+@media (max-width: 640px) {
+    .rd-teaser__stats { gap: 10px; }
+    .rd-teaser__stats div { border-top: 0; padding: 16px 18px; }
+}
