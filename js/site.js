@@ -159,3 +159,71 @@ function walker(line, cat, target, maxSpeed) {
   const top = document.getElementById('toTop');
   if (top) top.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 })();
+
+// links: hovering draws a loose pen circle around the link instead of an underline.
+// A new loop each time, like circling something on paper. The page you're on stays circled in the nav.
+(() => {
+  const SKIP = '.card, .rd-work__item, .rd-cs-toc ol a, [aria-label="Home"]';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ok = (a) => a && !a.matches(SKIP) && !a.querySelector('img, svg:not(.scribble), video, picture') && a.textContent.trim()
+    && a.getClientRects().length === 1;                                     // skip links that wrap onto two lines
+  let seed = 9001; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  function loop(w, h) {
+    const padX = Math.min(12, 5 + w * 0.05), padY = Math.min(10, 3 + h * 0.18);
+    const cx = w / 2 + (rnd() - 0.5) * 2, cy = h / 2 + (rnd() - 0.5) * 1.5;
+    const rx = w / 2 + padX, ry = h / 2 + padY, tilt = (rnd() - 0.5) * 0.07;
+    const start = -2.35 + (rnd() - 0.5) * 0.5;                              // pen goes down top-left
+    const sweep = Math.PI * 2 + 0.35 + rnd() * 0.3;                          // and overshoots past where it started
+    const ph = rnd() * 6, n = 56, pts = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, a = start + sweep * t;
+      const s = 1 - 0.05 + 0.1 * t + 0.025 * Math.sin(t * 9 + ph);          // spirals out a little, wobbles
+      const x = rx * s * Math.cos(a), y = ry * (s + 0.04 * t) * Math.sin(a);
+      pts.push([cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)]);
+    }
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+      d += ` Q${ax.toFixed(1)} ${ay.toFixed(1)} ${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2).toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function draw(a) {
+    let svg = a.querySelector(':scope > svg.scribble');
+    if (!svg) {
+      a.classList.add('scrib');
+      svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'scribble'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = '<path pathLength="1"/>';
+      a.append(svg);
+    }
+    const w = a.offsetWidth, h = a.offsetHeight;
+    svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const p = svg.firstChild;
+    p.setAttribute('d', loop(w, h));
+    p.style.strokeWidth = Math.max(1.4, Math.min(2.6, h / 16)).toFixed(2);
+  }
+  const on = (a) => { if (!ok(a)) return; draw(a); a.getBoundingClientRect(); requestAnimationFrame(() => a.classList.add('scrib-on')); };
+  const off = (a) => { if (!a.classList.contains('scrib-here')) a.classList.remove('scrib-on'); };
+
+  // delegated, so links added later (an unlocked case study) get it too
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const a = e.target.closest('a'); if (a && !a.contains(e.relatedTarget)) on(a);
+  });
+  document.addEventListener('pointerout', (e) => {
+    const a = e.target.closest('a'); if (a && !a.contains(e.relatedTarget)) off(a);
+  });
+  document.addEventListener('focusin', (e) => { const a = e.target.closest('a'); if (a && a.matches(':focus-visible')) on(a); });
+  document.addEventListener('focusout', (e) => { const a = e.target.closest('a'); if (a) off(a); });
+
+  // the page you're on stays circled, drawn in once the nav has arrived
+  const here = document.querySelector('.site-nav a[aria-current="page"]');
+  if (here && ok(here)) {
+    seed = 31337; draw(here); here.classList.add('scrib-here');
+    setTimeout(() => here.classList.add('scrib-on'), still || !document.documentElement.classList.contains('anim') ? 0 : 900);
+  }
+  addEventListener('resize', () => { if (here && here.classList.contains('scrib-here')) { seed = 31337; draw(here); } });
+})();
