@@ -1,6 +1,6 @@
 /* ============================================
    About — everything on one screen, quick to scan: portrait on the left,
-   who I am in short labelled rows beside it.
+   who I am in two short paragraphs beside it.
    ============================================ */
 
 .rd-about {
@@ -37,13 +37,6 @@
 
 /* WHO I AM */
 
-.rd-about__kicker {
-    margin: 0 0 10px;
-    font-family: var(--rd-body);
-    font-size: 13px;
-    color: var(--rd-muted);
-}
-
 /* same heading font as the case-study titles */
 .rd-about__title {
     margin: 0;
@@ -66,37 +59,6 @@
     font-size: 19px;
     letter-spacing: -0.02em;
     line-height: 1.45;
-}
-
-/* label | answer rows, with hairlines between */
-.rd-about__rows {
-    margin: 28px 0 0;
-}
-
-.rd-about__rows > div {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    column-gap: 16px;
-    padding: 10px 0;
-    border-top: 1px solid #d1d5dd;
-}
-
-.rd-about__rows > div:last-child {
-    border-bottom: 1px solid #d1d5dd;
-}
-
-.rd-about__rows dt {
-    font-family: var(--rd-body);
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--rd-muted);
-}
-
-.rd-about__rows dd {
-    margin: 0;
-    font-family: var(--rd-body);
-    font-size: 14px;
-    line-height: 1.5;
 }
 
 .rd-about a {
@@ -123,8 +85,5 @@
     .rd-about__portrait {
         max-width: 240px;
         margin-bottom: 32px;
-    }
-    .rd-about__rows > div {
-        grid-template-columns: 96px minmax(0, 1fr);
     }
 }

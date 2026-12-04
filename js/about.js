@@ -29,3 +29,24 @@
     }
   })();
 })();
+
+/* About: the pen underlines each bright phrase, one after another in reading order,
+   once the paragraph is on screen. Without script or with reduced motion they're simply underlined. */
+(() => {
+  const para = document.querySelector('.rd-about__more');
+  const marks = para ? [...para.querySelectorAll('.rd-ul')] : [];
+  if (!marks.length || !window.CSS || !CSS.supports('transition-property', '--hl') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  para.classList.add('is-hl-waiting');
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    let at = 900; // let the page settle in first
+    marks.forEach((m) => {
+      const ms = Math.min(800, Math.max(380, m.textContent.length * 24)); // longer phrases take a longer stroke
+      m.style.transitionDuration = ms + 'ms';
+      setTimeout(() => m.classList.add('is-on'), at);
+      at += ms + 260;
+    });
+  }, { threshold: 0.6 }).observe(para);
+})();
