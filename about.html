@@ -67,6 +67,13 @@
             <!-- One screen: portrait | who I am, in short rows | details and links -->
             <figure class="rd-about__portrait rd-anim" style="--rd-delay: 120ms">
                 <img src="img/paige-headshot.webp" alt="Black-and-white portrait of Paige Latimer in a black turtleneck against a dark backdrop" width="1000" height="1250">
+                <!-- a yellow pen mustache drawn over the photo, in the photo's own pixels; it draws itself once, and again on a tap -->
+                <svg class="rd-about__doodle" viewBox="0 0 1000 1250" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path pathLength="1" stroke-width="8" d="M417 514 C404 505 386 507 372 515 C358 523 344 531 331 525 C320 520 321 506 331 505 C338 505 339 513 334 515"/>
+                    <path pathLength="1" stroke-width="8" d="M415 514 C428 505 446 507 460 515 C474 523 488 531 501 525 C512 520 511 506 501 505 C494 505 493 513 498 515"/>
+                    <path pathLength="1" stroke-width="4" d="M412 522 C400 516 386 518 374 525 C362 532 349 538 339 534"/>
+                    <path pathLength="1" stroke-width="4" d="M420 522 C432 516 446 518 458 525 C470 532 483 538 493 534"/>
+                </svg>
                 <figcaption>Paige Latimer, senior product designer.</figcaption>
             </figure>
 
@@ -98,22 +105,6 @@
                     </div>
                 </dl>
             </div>
-
-            <aside class="rd-about__side rd-anim" style="--rd-delay: 240ms" aria-label="Details and links">
-                <dl class="rd-about__facts">
-                    <div><dt>Based in</dt><dd>Calgary, Vancouver-bound</dd></div>
-                    <div><dt>Currently</dt><dd>Suncor</dd></div>
-                    <div><dt>Before</dt><dd>Trip Ninja</dd></div>
-                    <div><dt>Studied</dt><dd>UBC</dd></div>
-                </dl>
-                <ul class="rd-about__links">
-                    <li><a href="mailto:paige.a.latimer@outlook.com">Email</a></li>
-                    <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-                    <li><a href="https://www.linkedin.com/in/paigelatimer/" target="_blank" rel="noopener">LinkedIn</a></li>
-                    <li><a href="https://substack.com/@rageypaigey" target="_blank" rel="noopener">Substack</a></li>
-                    <li><a href="https://www.instagram.com/ragey.jpg/" target="_blank" rel="noopener">Instagram</a></li>
-                </ul>
-            </aside>
 
         </main>
 
@@ -170,6 +161,18 @@
     <script src="js/reveal.js" defer></script>
 
     <script src="js/site.js" defer></script>
+        <script>
+            // tap or click the photo and the mustache draws itself again
+            (function () {
+                var fig = document.querySelector('.rd-about__portrait');
+                if (!fig || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                fig.addEventListener('click', function () {
+                    fig.classList.remove('is-drawn');
+                    void fig.offsetWidth;
+                    fig.classList.add('is-drawn');
+                });
+            })();
+        </script>
 </body>
 
 </html>

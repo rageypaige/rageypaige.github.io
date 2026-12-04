@@ -1,6 +1,6 @@
 /* ============================================
    About — everything on one screen, quick to scan: portrait on the left,
-   who I am in short labelled rows in the middle, details and links on the right.
+   who I am in short labelled rows beside it.
    ============================================ */
 
 .rd-about {
@@ -85,16 +85,14 @@
     border-bottom: 1px solid #d1d5dd;
 }
 
-.rd-about__rows dt,
-.rd-about__facts dt {
+.rd-about__rows dt {
     font-family: var(--rd-body);
     font-size: 13px;
     line-height: 1.5;
     color: var(--rd-muted);
 }
 
-.rd-about__rows dd,
-.rd-about__facts dd {
+.rd-about__rows dd {
     margin: 0;
     font-family: var(--rd-body);
     font-size: 14px;
@@ -108,53 +106,11 @@
     border-bottom: 1px solid currentColor;
 }
 
-/* DETAILS AND LINKS */
-
-.rd-about__side {
-    padding-top: 27px; /* lines up with the title, under the kicker */
-}
-
-.rd-about__facts {
-    margin: 0;
-}
-
-.rd-about__facts > div {
-    padding: 8px 0;
-    border-top: 1px solid #d1d5dd;
-}
-
-.rd-about__facts > div:last-child {
-    border-bottom: 1px solid #d1d5dd;
-}
-
-.rd-about__facts dd {
-    margin-top: 1px;
-}
-
-.rd-about__links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.rd-about__links li {
-    font-family: var(--rd-body);
-    font-weight: 400;
-    font-size: 14px;
-}
-
-/* RESPONSIVE: below 1000px the details join the middle column; phones stack */
+/* RESPONSIVE: phones stack */
 
 @media (max-width: 1000px) {
     .rd-about {
         grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
-    }
-    .rd-about__side {
-        grid-column: 2;
-        padding-top: 28px;
     }
 }
 

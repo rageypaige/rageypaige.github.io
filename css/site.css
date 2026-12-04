@@ -143,30 +143,34 @@ body.redesign::after { display: none; } /* the film grain belonged to the old lo
 /* ============================================
    ABOUT: the same three columns, set larger in the new type
    ============================================ */
-/* two columns centred under the menu: the portrait with the details and links under it, and who I am beside them */
-.rd-about { grid-template-columns: minmax(240px, 380px) minmax(0, 600px); grid-template-rows: auto 1fr; grid-template-areas: "pic main" "side main"; column-gap: clamp(48px, 6vw, 96px); justify-content: center; min-height: 0; align-content: start; padding: clamp(64px, 9vw, 120px) var(--gutter) 0; }
+/* two columns centred under the menu: the portrait, and who I am beside it */
+.rd-about { grid-template-columns: minmax(240px, 380px) minmax(0, 600px); grid-template-areas: "pic main"; column-gap: clamp(48px, 6vw, 96px); justify-content: center; min-height: 0; align-content: start; padding: clamp(64px, 9vw, 120px) var(--gutter) 0; }
 .rd-about__portrait { grid-area: pic; }
 .rd-about__main { grid-area: main; }
-.rd-about__side { grid-area: side; }
+.rd-about__portrait { position: relative; cursor: pointer; }
+.rd-about__doodle { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1000 / 1250; color: var(--ink); pointer-events: none; }
+.rd-about__doodle path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rd-doodle .7s cubic-bezier(.5, 0, .3, 1) forwards; }
+.rd-about__doodle path:nth-child(1) { animation-delay: 1s; }
+.rd-about__doodle path:nth-child(2) { animation-delay: 1.45s; }
+.rd-about__doodle path:nth-child(3) { animation-delay: 1.9s; animation-duration: .45s; }
+.rd-about__doodle path:nth-child(4) { animation-delay: 2.15s; animation-duration: .45s; }
+.rd-about__portrait.is-drawn .rd-about__doodle path { animation-name: rd-doodle-again; }
+@keyframes rd-doodle { to { stroke-dashoffset: 0; } }
+@keyframes rd-doodle-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .rd-about__portrait { cursor: auto; } .rd-about__doodle path { animation: none; stroke-dashoffset: 0; } }
 .rd-about__portrait img { border-radius: 9px; }
 .rd-about__portrait figcaption { font-family: var(--sans); font-weight: 300; font-size: 14px; color: var(--ink); opacity: .75; margin-top: 12px; }
-.rd-about__kicker, .rd-about__rows dt, .rd-about__facts dt { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; }
+.rd-about__kicker, .rd-about__rows dt { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; }
 .rd-about__kicker { margin-bottom: 14px; }
 .rd-about__title { font-family: var(--serif); font-size: clamp(40px, 4.2vw, 60px); line-height: 1.05; letter-spacing: 0; }
 .rd-about__intro { font-weight: 300; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; letter-spacing: 0; margin-top: 20px; }
 .rd-about__rows { margin-top: 36px; }
 .rd-about__rows > div { grid-template-columns: 140px minmax(0, 1fr); padding: 14px 0; border-top-color: var(--rule); }
-.rd-about__rows > div:last-child, .rd-about__facts > div:last-child { border-bottom-color: var(--rule); }
+.rd-about__rows > div:last-child { border-bottom-color: var(--rule); }
 .rd-about__rows dt { line-height: 1.9; }
-.rd-about__rows dd, .rd-about__facts dd { font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.5; }
-.rd-about__facts > div { padding: 12px 0; border-top-color: var(--rule); }
-.rd-about__side { padding-top: 36px; }
-.rd-about__facts { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 20px; }
-.rd-about__facts > div:nth-last-child(2) { border-bottom: 1px solid var(--rule); }
-.rd-about__links { flex-direction: row; flex-wrap: wrap; gap: 10px 14px; margin-top: 22px; }
-.rd-about__links li { font-family: var(--sans); font-size: 17px; font-weight: 300; }
+.rd-about__rows dd { font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.5; }
 .rd-about a { font-weight: 400; color: var(--ink); }
-@media (max-width: 1000px) { .rd-about { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); } .rd-about__facts { grid-template-columns: 1fr; } .rd-about__facts > div:nth-last-child(2) { border-bottom: 0; } }
+@media (max-width: 1000px) { .rd-about { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); } }
 @media (max-width: 640px) { .rd-about { padding-top: 48px; } .rd-about__rows > div { grid-template-columns: 112px minmax(0, 1fr); } }
 
 /* ============================================
