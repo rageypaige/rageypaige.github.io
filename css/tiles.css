@@ -99,6 +99,8 @@
 .wj-print { position: absolute; inset: 0; clip-path: inset(10.57% 33.7% 10.57% 33.7% round 13.74% / 22.66%); }
 .wj-ink > span { position: absolute; left: 50%; }
 .wj-print .lockup { top: 56%; transform: translate(-50%, -100%); }
+/* the homepage's hover lift on .lockup would drop the centring, so lift it here with the centring kept */
+.card:hover .wj-print .lockup { transform: translate(-50%, calc(-100% - 3px)); }
 .wj-print .lock { top: calc(56% + 4.2cqh); transform: translateX(-50%); }
 .wj-ink { position: absolute; inset: 0; transition: transform 1.15s cubic-bezier(.65, 0, .35, 1); }
 .wj-tile.peek .wj-ink { transform: translateY(-15.11cqh); }
