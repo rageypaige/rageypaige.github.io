@@ -46,6 +46,8 @@ h1 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: c
 .card:hover .window { transform: translate(-50%, -51.5%); }
 .card__text { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; }
 .card__name { font-weight: 400; }
+/* password-protected case studies get a small hand-drawn lock after the name */
+.card__lock { display: inline-block; width: .9em; height: 1em; margin-left: .38em; vertical-align: -.1em; opacity: .85; }
 .card__note { text-align: right; opacity: .8; }
 .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; border-radius: 9px; }
 .foot { padding-top: 96px; margin: 0; }

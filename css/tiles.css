@@ -76,7 +76,7 @@
 }
 
 /* WestJet tile: a hand-drawn airplane window in butter line on midnight, like the circles on the
-   site's links. The shade is down, with the lockup and the lock printed on it. Every so often it lifts
+   site's links. The shade is down, with the lockup printed on it. Every so often it lifts
    a little for a glimpse of a doodled sky (a low sun, drifting clouds), then closes: it's under wraps.
    Nothing from the real product or campaign is shown. The drawing comes from tools/wj-window.py. */
 .card__img.wj-tile { container-type: size; }
@@ -98,14 +98,11 @@
 /* the printing on the shade: a full-size layer clipped to the window opening, so it never crosses the frame */
 .wj-print { position: absolute; inset: 0; clip-path: inset(10.57% 33.7% 10.57% 33.7% round 13.74% / 22.66%); }
 .wj-ink > span { position: absolute; left: 50%; }
-.wj-print .lockup { top: 56%; transform: translate(-50%, -100%); }
+.wj-print .lockup { top: 50%; transform: translate(-50%, -50%); }
 /* the homepage's hover lift on .lockup would drop the centring, so lift it here with the centring kept */
-.card:hover .wj-print .lockup { transform: translate(-50%, calc(-100% - 3px)); }
-.wj-print .lock { top: calc(56% + 4.2cqh); transform: translateX(-50%); }
+.card:hover .wj-print .lockup { transform: translate(-50%, calc(-50% - 3px)); }
 .wj-ink { position: absolute; inset: 0; transition: transform 1.15s cubic-bezier(.65, 0, .35, 1); }
 .wj-tile.peek .wj-ink { transform: translateY(-15.11cqh); }
 .wj-print .lockup { flex-direction: column; align-items: center; gap: .08em; font-size: clamp(18px, 5.2cqw, 46px); }
 .wj-line2 { display: flex; align-items: baseline; gap: .3em; }
-.wj-print .lock { font-size: clamp(8.5px, 1.9cqw, 13px); padding: .5em 1.05em; gap: .5em; }
-.wj-print .lock svg { width: 1em; height: 1em; }
-@container (max-width: 480px) { .wj-print .lock { font-size: 7.5px; padding: .45em .8em; } }
+@container (max-width: 480px) { 
