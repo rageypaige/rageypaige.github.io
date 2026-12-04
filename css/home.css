@@ -69,6 +69,11 @@ h1 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: c
 @keyframes pop { from { opacity: 0; transform: scale(.5) rotate(-8deg); } to { opacity: 1; transform: none; } }
 /* phones: one tile per row, with the caption stacked under the name */
 @media (max-width: 760px) {
+  /* the first screen sizes to its content instead of filling the phone, so the work starts sooner */
+  .first { min-height: 0; }
+  .hero { padding-top: 64px; padding-bottom: 6px; }
+  h1 { margin: 0; padding-bottom: 32px; font-size: clamp(38px, 11.6vw, 56px); }
+  .work { padding-top: 40px; }
   .grid { grid-template-columns: 1fr; }
   .card__text { flex-direction: column; gap: 2px; }
   .card__note { text-align: left; }
