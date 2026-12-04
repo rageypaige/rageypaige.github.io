@@ -68,6 +68,9 @@ body.redesign::after { display: none; } /* the film grain belonged to the old lo
 .fish-cursor { position: fixed; left: 0; top: 0; z-index: 50; color: var(--ink); pointer-events: none; opacity: 0; transition: opacity .15s ease; }
 .fish-cursor.is-on { opacity: 1; }
 .fish-cursor svg { display: block; overflow: visible; transform-origin: 20px 12px; }
+.fish-cursor.is-eaten { opacity: 0; transition: opacity .18s ease; }
+.fish-heart { position: fixed; z-index: 50; color: var(--ink); pointer-events: none; }
+.fish-heart svg { display: block; }
 .foot-bar { display: flex; justify-content: space-between; gap: 16px; padding-top: 26px; padding-bottom: 40px; font-size: 12px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
 .foot-bar a { color: inherit; text-decoration: none; font-weight: 400; }
 .foot-bar span { opacity: .75; }
