@@ -15,19 +15,15 @@
   const stroke = (p, from, to, duration, delay = 0) =>
     p.animate([{ strokeDashoffset: from }, { strokeDashoffset: to }], { duration, delay, easing: pen, fill: 'forwards' }).finished;
 
-  // how long each stroke takes, and when it starts after the one before: mustache sides,
-  // their second pass, then the hat's left side, top, right side, brim, band and its hatching
-  const plan = [[650, 0], [650, 380], [420, 420], [420, 220], [360, 520], [520, 260], [360, 420], [620, 260], [380, 480], [460, 260]];
-
   (async () => {
     await wait(900);
     for (;;) {
-      let t = 0;
-      const drawn = paths.map((p, i) => { const [d, gap] = plan[i] || [400, 250]; t += gap; return stroke(p, 1, 0, d, t); });
+      // each stroke carries its own start time and length, from tools/about-doodle.py
+      const drawn = paths.map((p) => stroke(p, 1, 0, +p.dataset.d || 400, (+p.dataset.t || 0) - 900));
       await Promise.all(drawn);
       await wait(4200);
       // wipe it all away in the direction it was drawn, a beat apart
-      await Promise.all(paths.map((p, i) => stroke(p, 0, -1, 520, i * 35)));
+      await Promise.all(paths.map((p, i) => stroke(p, 0, -1, 480, i * 18)));
       paths.forEach((p) => p.getAnimations().forEach((a) => a.cancel()));
       await wait(900);
     }
