@@ -69,10 +69,20 @@
                 <img src="img/paige-headshot.webp" alt="Black-and-white portrait of Paige Latimer in a black turtleneck against a dark backdrop" width="1000" height="1250">
                 <!-- a yellow pen mustache drawn over the photo, in the photo's own pixels; it draws itself once, and again on a tap -->
                 <svg class="rd-about__doodle" viewBox="0 0 1000 1250" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- the mustache: each side, then a thinner second pass under it -->
                     <path pathLength="1" stroke-width="8" d="M417 514 C404 505 386 507 372 515 C358 523 344 531 331 525 C320 520 321 506 331 505 C338 505 339 513 334 515"/>
                     <path pathLength="1" stroke-width="8" d="M415 514 C428 505 446 507 460 515 C474 523 488 531 501 525 C512 520 511 506 501 505 C494 505 493 513 498 515"/>
                     <path pathLength="1" stroke-width="4" d="M412 522 C400 516 386 518 374 525 C362 532 349 538 339 534"/>
                     <path pathLength="1" stroke-width="4" d="M420 522 C432 516 446 518 458 525 C470 532 483 538 493 534"/>
+                    <!-- a little top hat, tipped off to the right; drawn around its brim's centre, then placed on the head -->
+                    <g class="rd-about__hat" transform="translate(510 214) rotate(16) scale(1.2)">
+                        <path pathLength="1" stroke-width="7" d="M-64 -12 C-67 -62 -73 -118 -78 -168"/>
+                        <path pathLength="1" stroke-width="7" d="M-78 -168 C-41 -186 43 -186 80 -168 C44 -152 -40 -152 -78 -168"/>
+                        <path pathLength="1" stroke-width="7" d="M80 -168 C75 -118 69 -62 66 -12"/>
+                        <path pathLength="1" stroke-width="7" d="M-64 -12 C-104 -16 -136 -8 -133 4 C-128 21 -42 29 1 29 C44 29 129 21 134 4 C137 -8 106 -16 66 -12"/>
+                        <path pathLength="1" stroke-width="5" d="M-67 -42 C-24 -32 24 -32 69 -42"/>
+                        <path pathLength="1" stroke-width="3.5" d="M-48 -38 L-40 -20 M-22 -35 L-14 -16 M4 -34 L12 -15 M30 -35 L38 -17 M54 -38 L60 -22"/>
+                    </g>
                 </svg>
                 <figcaption>Paige Latimer, senior product designer.</figcaption>
             </figure>
@@ -161,18 +171,7 @@
     <script src="js/reveal.js" defer></script>
 
     <script src="js/site.js" defer></script>
-        <script>
-            // tap or click the photo and the mustache draws itself again
-            (function () {
-                var fig = document.querySelector('.rd-about__portrait');
-                if (!fig || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                fig.addEventListener('click', function () {
-                    fig.classList.remove('is-drawn');
-                    void fig.offsetWidth;
-                    fig.classList.add('is-drawn');
-                });
-            })();
-        </script>
+        <script src="js/about.js" defer></script>
 </body>
 
 </html>

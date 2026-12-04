@@ -147,17 +147,11 @@ body.redesign::after { display: none; } /* the film grain belonged to the old lo
 .rd-about { grid-template-columns: minmax(240px, 380px) minmax(0, 600px); grid-template-areas: "pic main"; column-gap: clamp(48px, 6vw, 96px); justify-content: center; min-height: 0; align-content: start; padding: clamp(64px, 9vw, 120px) var(--gutter) 0; }
 .rd-about__portrait { grid-area: pic; }
 .rd-about__main { grid-area: main; }
-.rd-about__portrait { position: relative; cursor: pointer; }
-.rd-about__doodle { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1000 / 1250; color: var(--ink); pointer-events: none; }
-.rd-about__doodle path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rd-doodle .7s cubic-bezier(.5, 0, .3, 1) forwards; }
-.rd-about__doodle path:nth-child(1) { animation-delay: 1s; }
-.rd-about__doodle path:nth-child(2) { animation-delay: 1.45s; }
-.rd-about__doodle path:nth-child(3) { animation-delay: 1.9s; animation-duration: .45s; }
-.rd-about__doodle path:nth-child(4) { animation-delay: 2.15s; animation-duration: .45s; }
-.rd-about__portrait.is-drawn .rd-about__doodle path { animation-name: rd-doodle-again; }
-@keyframes rd-doodle { to { stroke-dashoffset: 0; } }
-@keyframes rd-doodle-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .rd-about__portrait { cursor: auto; } .rd-about__doodle path { animation: none; stroke-dashoffset: 0; } }
+.rd-about__portrait { position: relative; }
+.rd-about__doodle { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1000 / 1250; overflow: visible; color: var(--ink); pointer-events: none; }
+/* drawn by default (no script, or reduced motion); js/about.js hides it, then draws, holds, wipes and redraws it */
+.rd-about__doodle path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rd-about__portrait.is-doodling .rd-about__doodle path { stroke-dashoffset: 1; }
 .rd-about__portrait img { border-radius: 9px; }
 .rd-about__portrait figcaption { font-family: var(--sans); font-weight: 300; font-size: 14px; color: var(--ink); opacity: .75; margin-top: 12px; }
 .rd-about__kicker, .rd-about__rows dt { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; }
