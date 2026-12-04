@@ -1,14 +1,15 @@
 /* ============================================
-   Site theme: periwinkle and maroon, Instrument Serif and Hanken Grotesk Light.
+   Site theme: midnight and butter, Instrument Serif and Hanken Grotesk Light.
    Loaded after the older stylesheets, so it re-points their colour and type
    tokens and restyles the shared pieces: the nav, the footer, the hand-drawn
    line with its cat, and the case-study template.
    ============================================ */
 
 :root {
-    --bg: #b4bfe1;
-    --ink: #4e0423;
-    --tile: #d1d9f1;
+    --bg: #1c2136;
+    --ink: #f4e3a8;
+    --tile: #2b3150;
+    color-scheme: dark;
     --rule: color-mix(in srgb, var(--ink) 24%, transparent);
     --serif: 'Instrument Serif', Georgia, serif;
     --sans: 'Hanken Grotesk', system-ui, sans-serif;
@@ -24,10 +25,7 @@
     --rd-small-font: var(--sans);
     --rd-gutter: var(--gutter);
 }
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #1c2136; --ink: #f0d9e2; --tile: #2b3150; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --bg: #1c2136; --ink: #f0d9e2; --tile: #2b3150; color-scheme: dark; }
+/* one palette for everyone: midnight and butter, whatever the visitor's system setting */
 
 html { background: var(--bg); }
 body.redesign { background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 300; }
