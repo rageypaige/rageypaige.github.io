@@ -10,11 +10,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--s
 .hero { flex: 1; display: flex; flex-direction: column; width: 100%; padding-top: 48px; padding-bottom: 26px; }
 h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 7.5vw, 96px); line-height: 1.18; margin: auto 0 0; }
 /* the sub-headline: says senior, plainly, right under the big hello. The h1 and this line centre together. */
-.hero__sub { margin: 20px 0 auto; padding-bottom: 48px; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.45; max-width: 36em; }
+.hero__sub { margin: 20px 0 auto; padding-bottom: 48px; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.45; }
+/* the reach stays in one piece, so a wrap lands before "for" */
+.hero__reach { white-space: nowrap; }
 .hero__sub strong { font-weight: 400; }
 .hero__dot { opacity: .7; }
-/* the three domains stay on one line together; on a phone the line breaks after the dot */
-.hero__beat { white-space: nowrap; }
 h1 .photo { display: inline-block; width: 0.99em; height: 1.06em; border-radius: 9px; overflow: hidden; vertical-align: -0.2em; margin: 0 0.2em; }
 h1 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .verb { white-space: nowrap; position: relative; }
