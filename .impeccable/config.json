@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "css/site.css"
+        ],
+        "createdAt": "2026-12-04T19:28:08.260Z",
+        "reason": "Claude: .rd-hl > span uses background-clip:text only as a moving hard edge that flips words from ink to navy behind the marker swipe; at rest the text is solid navy, not a decorative gradient"
+      }
+    ]
+  }
+}
