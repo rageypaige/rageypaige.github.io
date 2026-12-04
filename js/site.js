@@ -215,6 +215,36 @@ function walker(line, cat, target, maxSpeed) {
   if (!still && typeof boil === 'function') boil(svg);
 })();
 
+// everywhere else: three little yellow pen ticks fan out from the tip of your pointer, like the marks
+// you'd doodle next to something to make it pop. They jitter like the cat and burst out when you click.
+// Mouse and trackpad only, and they step aside in the footer, where the fish takes over.
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const foot = document.querySelector('.site-foot');
+  const el = document.createElement('div');
+  el.className = 'tick-cursor'; el.setAttribute('aria-hidden', 'true');
+  // drawn around the pointer's tip at (0, 0), up and to the left of the arrow
+  el.innerHTML = '<svg viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'
+    + '<path d="M-6.4 -0.2 C-8.2 -0.5 -10.1 -0.6 -12.2 -1.1"/>'
+    + '<path d="M-4.9 -4.6 C-6.2 -6.1 -7.4 -7.6 -8.9 -9.3"/>'
+    + '<path d="M-0.4 -6.6 C-0.5 -8.4 -0.7 -10.2 -1.1 -12.3"/>'
+    + '</svg>';
+  document.body.appendChild(el);
+  const svg = el.firstChild;
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    el.style.transform = `translate(${e.clientX - 15}px, ${e.clientY - 15}px)`;
+    el.classList.toggle('is-on', !(foot && foot.contains(e.target)));
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => el.classList.remove('is-on'));
+  document.addEventListener('pointerdown', (e) => {
+    if (still || e.pointerType !== 'mouse' || !el.classList.contains('is-on')) return;
+    svg.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.45)', offset: .35 }, { transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(.3, 1.4, .5, 1)' });
+  });
+  if (!still && typeof boil === 'function') boil(svg);
+})();
+
 // copy email, and back to top
 (() => {
   const btn = document.getElementById('copy');
