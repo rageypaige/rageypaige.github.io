@@ -192,9 +192,11 @@ body.redesign::after { display: none; } /* the film grain belonged to the old lo
    ============================================ */
 .rd-film-top { border-bottom: 0; padding-bottom: 6px; }
 .rd-film-header { padding: 22px var(--gutter) 14px; gap: 4px 18px; }
-.rd-film-header .rd-film-eyebrow, .rd-film-hint { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; }
-.rd-film-title { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; color: var(--ink); letter-spacing: 0; text-transform: none; }
-.rd-film-organize { font-family: var(--sans); font-weight: 400; font-size: 14px; color: var(--ink); }
+/* film: one quiet line, all in the serif */
+.rd-film-header .rd-film-eyebrow, .rd-film-hint { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); opacity: .6; }
+.rd-film-title { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--ink); letter-spacing: 0; text-transform: none; }
+.rd-film-organize { font-family: var(--serif); font-weight: 400; font-size: 17px; color: var(--ink); opacity: .8; border-bottom-width: .5px; }
+.rd-film-organize:hover { color: var(--ink); opacity: 1; }
 div.rd-film-ph { background: var(--tile); color: var(--ink); }
 
 /* ============================================
