@@ -144,6 +144,44 @@ function walker(line, cat, target, maxSpeed) {
   walker(line, document.getElementById('cat2'), (track) => want === null ? track * 0.5 : want, 2.2);
 })();
 
+// footer: over the footer your pointer becomes a little hand-drawn fish, and the cat chases it.
+// Only with a mouse or trackpad; the fish's nose is exactly where you click.
+(() => {
+  const foot = document.querySelector('.site-foot');
+  if (!foot || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wrap = document.createElement('div');
+  wrap.className = 'fish-cursor'; wrap.setAttribute('aria-hidden', 'true');
+  // drawn facing left, nose at (2, 12)
+  wrap.innerHTML = '<svg viewBox="0 0 40 24" width="40" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M1.6 12.4 C5.6 5.4 14.8 3.4 21.9 6.3 C25.5 7.7 27.8 9.9 29.6 11.9"/>'
+    + '<path d="M2.4 11.8 C6.4 18.6 15.4 20.3 22.3 17.6 C25.6 16.3 27.9 14.3 29.5 12.2"/>'
+    + '<path data-part="tail" d="M29.3 12 C31.6 9 34.2 6.4 37.9 5 C36.5 9.3 36.6 14.3 38.1 18.8 C34.4 17.4 31.7 15 29.2 12.3"/>'
+    + '<path d="M12.4 7.4 C10.7 10.1 10.8 13.7 12.6 16.5"/>'
+    + '<path stroke-width="1.2" d="M16.6 10.2 C17.8 11.3 17.8 12.9 16.6 14 M20.6 9.6 C21.9 10.9 21.9 13 20.6 14.4"/>'
+    + '<circle cx="7.6" cy="10.3" r="1.25" fill="currentColor" stroke="none"/>'
+    + '</svg>';
+  document.body.appendChild(wrap);
+  const svg = wrap.firstChild, tail = svg.querySelector('[data-part="tail"]');
+  let x = 0, y = 0, lastX = null, facing = -1, on = false, raf = 0;
+  function draw(t) {
+    // the fish turns to swim the way you move, and flicks its tail
+    svg.style.transform = `translate(${facing < 0 ? -2 : -38}px, -12px) scaleX(${facing < 0 ? 1 : -1})`;
+    wrap.style.transform = `translate(${x}px, ${y}px)`;
+    if (!still) tail.setAttribute('transform', `rotate(${(Math.sin(t / 90) * 9).toFixed(2)} 29.4 12)`);
+    raf = on ? requestAnimationFrame(draw) : 0;
+  }
+  foot.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    if (lastX !== null && Math.abs(x - lastX) > 1.5) facing = x < lastX ? -1 : 1;
+    lastX = x;
+    if (!on) { on = true; foot.classList.add('has-fish'); wrap.classList.add('is-on'); raf = raf || requestAnimationFrame(draw); }
+  });
+  foot.addEventListener('pointerleave', () => { on = false; lastX = null; foot.classList.remove('has-fish'); wrap.classList.remove('is-on'); });
+  if (!still && typeof boil === 'function') boil(svg);
+})();
+
 // copy email, and back to top
 (() => {
   const btn = document.getElementById('copy');
