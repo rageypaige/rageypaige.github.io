@@ -8,7 +8,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--s
 .first { min-height: 100svh; display: flex; flex-direction: column; }
 .logo { width: 28px; height: 27px; display: block; }
 .hero { flex: 1; display: flex; flex-direction: column; width: 100%; padding-top: 48px; padding-bottom: 26px; }
-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 7.5vw, 96px); line-height: 1.18; margin: auto 0; padding-bottom: 48px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 7.5vw, 96px); line-height: 1.18; margin: auto 0 0; }
+/* the sub-headline: says senior, plainly, right under the big hello. The h1 and this line centre together. */
+.hero__sub { margin: 20px 0 auto; padding-bottom: 48px; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.45; max-width: 36em; }
+.hero__sub strong { font-weight: 400; }
 h1 .photo { display: inline-block; width: 0.99em; height: 1.06em; border-radius: 9px; overflow: hidden; vertical-align: -0.2em; margin: 0 0.2em; }
 h1 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .verb { white-space: nowrap; position: relative; }
@@ -64,6 +67,8 @@ h1 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: c
 .anim .anim .ln, .anim h1 .photo { opacity: 0; }
 .go .go .ln1 { animation: rise .9s cubic-bezier(.2,.7,.2,1) .15s both; }
 .go .ln2 { animation: rise .9s cubic-bezier(.2,.7,.2,1) .32s both; }
+.anim .hero__sub { opacity: 0; }
+.go .hero__sub { animation: rise .9s cubic-bezier(.2,.7,.2,1) .5s both; }
 .go h1 .photo { animation: pop .8s cubic-bezier(.3,1.6,.5,1) .4s both; }
 .go #line svg.rule { animation: draw 1s cubic-bezier(.6,.1,.3,1) .55s both; }
 .go #cat { animation: drop .7s cubic-bezier(.3,1.5,.55,1) 1.4s both; }
@@ -74,7 +79,8 @@ h1 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: c
   /* the first screen sizes to its content instead of filling the phone, so the work starts sooner */
   .first { min-height: 0; }
   .hero { padding-top: 96px; padding-bottom: 10px; }
-  h1 { margin: 0; padding-bottom: 48px; font-size: clamp(38px, 11.6vw, 56px); }
+  h1 { margin: 0; font-size: clamp(38px, 11.6vw, 56px); }
+  .hero__sub { margin: 16px 0 0; padding-bottom: 40px; font-size: 18px; }
   .work { padding-top: 56px; }
   .grid { grid-template-columns: 1fr; }
   .card__text { flex-direction: column; gap: 2px; }
