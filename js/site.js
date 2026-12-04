@@ -100,7 +100,9 @@ function walker(line, cat, target, maxSpeed) {
   const legA = part('legA'), legB = part('legB'), armL = part('armL'), armR = part('armR'), upper = part('upper');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CAT_W = 25, START = 6;
-  let x = 0, dist = 0, facing = 1, idle = 0, waved = false, waveT = -1;
+  let x = 0, dist = 0, facing = 1, idle = 0, waved = false, waveT = -1, hopT = -1;
+  // a happy hop and a wave, when something good happens (the footer fish, say)
+  cat._celebrate = () => { const now = performance.now(); waveT = now; if (!still) hopT = now; };
   const track = () => line.clientWidth - CAT_W - START;
   const tail = cat.querySelector('[data-part="tail"]');
   function pose(phase, moving, t) {
@@ -122,7 +124,9 @@ function walker(line, cat, target, maxSpeed) {
     const dx = x - prev;
     if (Math.abs(dx) > 0.02) { facing = dx > 0 ? 1 : -1; idle = 0; } else idle++;
     dist += Math.abs(dx);
-    const rule = line.querySelector('svg.rule'), lift = rule && rule._yAt ? rule._yAt(START + x + 12.5) : 0;
+    const rule = line.querySelector('svg.rule');
+    let lift = rule && rule._yAt ? rule._yAt(START + x + 12.5) : 0;
+    if (hopT >= 0) { const h = (t - hopT) / 520; if (h < 1) lift -= Math.sin(h * Math.PI) * 16; else hopT = -1; }
     cat.style.transform = `translate(${x.toFixed(2)}px, ${lift.toFixed(2)}px) scaleX(${facing})`;
     if (!still && x >= track() - 0.5 && !waved) { waved = true; waveT = t; }
     if (x < track() - 40) waved = false;
@@ -142,6 +146,103 @@ function walker(line, cat, target, maxSpeed) {
   foot.addEventListener('pointermove', setFrom);
   foot.addEventListener('pointerdown', setFrom);
   walker(line, document.getElementById('cat2'), (track) => want === null ? track * 0.5 : want, 2.2);
+})();
+
+// footer: over the footer your pointer becomes a little hand-drawn fish, and the cat chases it.
+// Touch the fish to the cat and it gets eaten: a hop, a wave, a few hearts, then a new fish.
+// Only with a mouse or trackpad; the fish's nose is exactly where you click.
+(() => {
+  const foot = document.querySelector('.site-foot');
+  if (!foot || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wrap = document.createElement('div');
+  wrap.className = 'fish-cursor'; wrap.setAttribute('aria-hidden', 'true');
+  // drawn facing left, nose at (2, 12)
+  wrap.innerHTML = '<svg viewBox="0 0 40 24" width="40" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M1.6 12.4 C5.6 5.4 14.8 3.4 21.9 6.3 C25.5 7.7 27.8 9.9 29.6 11.9"/>'
+    + '<path d="M2.4 11.8 C6.4 18.6 15.4 20.3 22.3 17.6 C25.6 16.3 27.9 14.3 29.5 12.2"/>'
+    + '<path data-part="tail" d="M29.3 12 C31.6 9 34.2 6.4 37.9 5 C36.5 9.3 36.6 14.3 38.1 18.8 C34.4 17.4 31.7 15 29.2 12.3"/>'
+    + '<path d="M12.4 7.4 C10.7 10.1 10.8 13.7 12.6 16.5"/>'
+    + '<path stroke-width="1.2" d="M16.6 10.2 C17.8 11.3 17.8 12.9 16.6 14 M20.6 9.6 C21.9 10.9 21.9 13 20.6 14.4"/>'
+    + '<circle cx="7.6" cy="10.3" r="1.25" fill="currentColor" stroke="none"/>'
+    + '</svg>';
+  document.body.appendChild(wrap);
+  const svg = wrap.firstChild, tail = svg.querySelector('[data-part="tail"]');
+  const cat = document.getElementById('cat2');
+  let x = 0, y = 0, lastX = null, facing = -1, on = false, raf = 0, eaten = false, armed = true;
+  function draw(t) {
+    // the fish turns to swim the way you move, and flicks its tail
+    svg.style.transform = `translate(${facing < 0 ? -2 : -38}px, -12px) scaleX(${facing < 0 ? 1 : -1})`;
+    wrap.style.transform = `translate(${x}px, ${y}px)`;
+    if (!still) tail.setAttribute('transform', `rotate(${(Math.sin(t / 90) * 9).toFixed(2)} 29.4 12)`);
+    raf = on ? requestAnimationFrame(draw) : 0;
+  }
+  foot.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    if (lastX !== null && Math.abs(x - lastX) > 1.5) facing = x < lastX ? -1 : 1;
+    lastX = x;
+    if (!on && !eaten) { on = true; foot.classList.add('has-fish'); wrap.classList.add('is-on'); raf = raf || requestAnimationFrame(draw); }
+    if (on && !eaten && cat) {
+      const c = cat.getBoundingClientRect();
+      const touching = x > c.left - 4 && x < c.right + 4 && y > c.top - 4 && y < c.bottom + 2;
+      // a new fish has to swim away from the cat before it can be caught again
+      if (touching && armed) gulp(c); else if (!touching) armed = true;
+    }
+  });
+  // a hand-drawn heart, pen-drawn like the cat
+  const HEART = '<svg viewBox="0 0 16 15" width="14" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.6 C5.2 11.4 1.6 8.8 1.7 5.3 C1.8 2.6 4.6 1.3 6.6 2.9 C7.3 3.5 7.8 4.3 8 5 C8.3 4.1 8.9 3.2 9.8 2.6 C12 1.2 14.6 2.8 14.4 5.6 C14.2 9 10.6 11.6 7.6 13.9"/></svg>';
+  function gulp(c) {
+    eaten = true; on = false; armed = false;
+    wrap.classList.add('is-eaten'); wrap.classList.remove('is-on');
+    foot.classList.remove('has-fish');            // your own pointer, while the next fish is on its way
+    if (cat._celebrate) cat._celebrate();
+    [[-12, -6, 0], [2, -16, 140], [14, -4, 260]].forEach(([dx, dy, delay], i) => {
+      const h = document.createElement('div');
+      h.className = 'fish-heart'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = HEART;
+      h.style.left = (c.left + c.width / 2 - 7 + dx) + 'px'; h.style.top = (c.top - 6 + dy) + 'px';
+      document.body.appendChild(h);
+      const rise = still ? [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 0 }]
+        : [{ opacity: 0, transform: 'translateY(4px) scale(.6) rotate(0deg)' }, { opacity: 1, transform: `translateY(-10px) scale(1) rotate(${i % 2 ? 8 : -8}deg)`, offset: .3 }, { opacity: 0, transform: `translateY(-34px) scale(.9) rotate(${i % 2 ? -6 : 6}deg)` }];
+      h.animate(rise, { duration: 1300, delay, easing: 'ease-out', fill: 'both' }).finished.then(() => h.remove());
+    });
+    setTimeout(() => {
+      eaten = false; wrap.classList.remove('is-eaten');
+      if (foot.matches(':hover')) { on = true; foot.classList.add('has-fish'); wrap.classList.add('is-on'); raf = raf || requestAnimationFrame(draw); }
+    }, 1100);
+  }
+  foot.addEventListener('pointerleave', () => { on = false; lastX = null; foot.classList.remove('has-fish'); wrap.classList.remove('is-on'); });
+  if (!still && typeof boil === 'function') boil(svg);
+})();
+
+// everywhere else: three little yellow pen ticks fan out from the tip of your pointer, like the marks
+// you'd doodle next to something to make it pop. They jitter like the cat and burst out when you click.
+// Mouse and trackpad only, and they step aside in the footer, where the fish takes over.
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const foot = document.querySelector('.site-foot');
+  const el = document.createElement('div');
+  el.className = 'tick-cursor'; el.setAttribute('aria-hidden', 'true');
+  // drawn around the pointer's tip at (0, 0), up and to the left of the arrow
+  el.innerHTML = '<svg viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'
+    + '<path d="M-6.4 -0.2 C-8.2 -0.5 -10.1 -0.6 -12.2 -1.1"/>'
+    + '<path d="M-4.9 -4.6 C-6.2 -6.1 -7.4 -7.6 -8.9 -9.3"/>'
+    + '<path d="M-0.4 -6.6 C-0.5 -8.4 -0.7 -10.2 -1.1 -12.3"/>'
+    + '</svg>';
+  document.body.appendChild(el);
+  const svg = el.firstChild;
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    el.style.transform = `translate(${e.clientX - 15}px, ${e.clientY - 15}px)`;
+    el.classList.toggle('is-on', !(foot && foot.contains(e.target)));
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => el.classList.remove('is-on'));
+  document.addEventListener('pointerdown', (e) => {
+    if (still || e.pointerType !== 'mouse' || !el.classList.contains('is-on')) return;
+    svg.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.45)', offset: .35 }, { transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(.3, 1.4, .5, 1)' });
+  });
+  if (!still && typeof boil === 'function') boil(svg);
 })();
 
 // copy email, and back to top
