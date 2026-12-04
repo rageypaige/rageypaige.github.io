@@ -5,137 +5,202 @@
 
 /* The old stylesheet paints html near-black; this page is short, so it would show below. */
 html {
-    background: var(--rd-bg);
+    background: var(--bg, var(--rd-bg));
 }
 
+/* one centred column: the cat-lock, what this is, the password field, and a way to ask */
 .rd-lock {
-    max-width: 30em;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 120px);
+    max-width: 600px;
     margin: 0 auto;
-    padding: 18vh 24px 120px;
+    padding: 48px 24px 15vh;
     text-align: center;
+    color: var(--ink);
 }
 
+/* a hand-drawn padlock with cat ears; its lines boil (js/lock.js) */
 .rd-lock__cat {
-    display: inline-block;
-    margin-bottom: 8px;
-    font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
-    font-size: 16px;
-    color: var(--rd-text);
+    display: block;
+    width: 92px;
+    margin: 0 auto 28px;
 }
 
-/* the cat shakes its head at a wrong password, in stop-motion */
+.rd-lock__cat svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* on the right password the shackle lifts and swings open from its left leg, and the eyes smile */
+.rd-lock__shackle {
+    transform-box: view-box;
+    transform-origin: 19.6px 34px;
+    transition: transform .45s cubic-bezier(.3, 1.5, .5, 1);
+}
+
+.rd-lock.is-open .rd-lock__shackle {
+    transform: translateY(-5px) rotate(-24deg);
+}
+
+.rd-lock__happy,
+.rd-lock.is-open .rd-lock__eyes {
+    opacity: 0;
+}
+
+.rd-lock.is-open .rd-lock__happy {
+    opacity: 1;
+}
+
+/* and it shakes its head at a wrong one, in stop-motion */
 .rd-lock.is-wrong .rd-lock__cat {
     animation: rd-lock-no 0.48s steps(1, jump-start);
 }
 
 @keyframes rd-lock-no {
     0%   { transform: translateX(0); }
-    25%  { transform: translateX(-4px); }
-    50%  { transform: translateX(4px); }
-    75%  { transform: translateX(-4px); }
+    25%  { transform: translateX(-5px) rotate(-3deg); }
+    50%  { transform: translateX(5px) rotate(3deg); }
+    75%  { transform: translateX(-5px) rotate(-3deg); }
     100% { transform: translateX(0); }
+}
+
+.rd-lock__kicker {
+    margin: 0 0 14px;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .7;
 }
 
 .rd-lock__title {
     margin: 0;
-    font-family: var(--rd-body);
-    font-weight: 300;
-    font-size: 19px;
-    letter-spacing: -0.02em;
-    line-height: 1.45;
-    color: var(--rd-text);
-}
-
-.rd-lock__note {
-    margin: 8px 0 0;
-    font-family: var(--rd-body);
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--rd-muted);
-}
-
-.rd-lock__note a {
+    font-family: var(--serif);
     font-weight: 400;
-    color: var(--rd-text);
-    text-decoration: none;
-    border-bottom: 1px solid currentColor;
+    font-size: clamp(38px, 4.6vw, 60px);
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-wrap: balance;
 }
 
+.rd-lock__title em {
+    font-style: italic;
+}
+
+/* the field and its button sit together in one pill */
 .rd-lock__form {
-    max-width: 320px;
-    margin: 48px auto 0;
-    text-align: left;
+    max-width: 400px;
+    margin: 40px auto 0;
 }
 
 .rd-lock__label {
-    display: block;
-    margin-bottom: 6px;
-    font-family: var(--rd-body);
-    font-size: 13px;
-    color: var(--rd-muted);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 .rd-lock__row {
     display: flex;
-    align-items: baseline;
-    gap: 16px;
-    border-bottom: 1px solid var(--rd-text);
+    align-items: center;
+    gap: 8px;
+    padding: 6px 6px 6px 22px;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
+    border-radius: 999px;
+    transition: border-color .2s;
+}
+
+.rd-lock__row:focus-within {
+    border-color: var(--ink);
 }
 
 .rd-lock__input {
     flex: 1 1 auto;
     min-width: 0;
-    padding: 8px 0;
+    padding: 10px 0;
     background: none;
     border: 0;
     border-radius: 0;
     outline: none;
-    font-family: var(--rd-body);
-    font-size: 16px;
-    color: var(--rd-text);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 18px;
+    color: var(--ink);
 }
 
-.rd-lock__row:focus-within {
-    border-bottom-width: 2px;
-    margin-bottom: -1px;
+.rd-lock__input::placeholder {
+    color: var(--ink);
+    opacity: .5;
 }
 
 .rd-lock__button {
     flex: none;
-    padding: 8px 0;
-    background: none;
+    padding: 11px 20px;
+    background: var(--ink);
     border: 0;
-    font-family: var(--rd-body);
+    border-radius: 999px;
+    font-family: var(--sans);
     font-weight: 400;
-    font-size: 14px;
-    color: var(--rd-text);
+    font-size: 15px;
+    color: var(--bg);
     cursor: pointer;
+    transition: transform .15s;
 }
 
 .rd-lock__button:hover {
-    opacity: 0.6;
+    transform: translateX(2px);
+}
+
+.rd-lock__button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
 }
 
 .rd-lock__button:disabled {
-    opacity: 0.4;
+    opacity: 0.5;
     cursor: default;
+    transform: none;
 }
 
 .rd-lock__message {
     min-height: 1.5em;
-    margin: 10px 0 0;
-    font-family: var(--rd-body);
-    font-size: 13px;
-    color: var(--rd-muted);
+    margin: 12px 0 0;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 14px;
 }
 
-.rd-lock.is-wrong .rd-lock__message {
-    color: #c4492f;
+/* a quiet way in for anyone without the password */
+.rd-lock__note {
+    margin: 10px 0 0;
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.5;
+    opacity: .85;
+}
+
+.rd-lock__note a {
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .rd-lock.is-wrong .rd-lock__cat {
         animation: none;
+    }
+    .rd-lock__shackle {
+        transition: none;
     }
 }
 
@@ -177,10 +242,22 @@ html {
 
 /* under a preview, the lock sits lower down the page as its own quiet block */
 .rd-lock--after-teaser {
+    display: block;
+    min-height: 0;
     margin-top: 96px;
     padding-top: 72px;
     border-top: 1px solid #d1d5dd;
-    max-width: 34em;
+    max-width: 640px;
+}
+
+.rd-lock--after-teaser .rd-lock__cat {
+    width: 64px;
+    margin-bottom: 20px;
+}
+
+.rd-lock--after-teaser .rd-lock__title {
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.15;
 }
 
 @media (max-width: 640px) {

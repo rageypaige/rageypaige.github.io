@@ -219,17 +219,6 @@ div.rd-film-ph { background: var(--tile); color: var(--ink); }
 /* ============================================
    PASSWORD PAGES: the lock screen and the public preview above it
    ============================================ */
-.rd-lock__cat { font-family: var(--sans); color: var(--ink); }
-.rd-lock__title { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; color: var(--ink); letter-spacing: 0; }
-.rd-lock__title em { font-style: italic; }
-.rd-lock__note { font-family: var(--sans); font-weight: 300; font-size: 17px; color: var(--ink); }
-.rd-lock__note a { color: var(--ink); font-weight: 400; }
-.rd-lock__label { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; }
-.rd-lock__row { border-bottom-color: var(--ink); }
-.rd-lock__input { font-family: var(--sans); font-weight: 300; font-size: 18px; color: var(--ink); background: transparent; }
-.rd-lock__button { font-family: var(--sans); font-weight: 400; font-size: 15px; color: var(--bg); background: var(--ink); border-radius: 999px; padding: 10px 18px; margin-bottom: 8px; }
-.rd-lock__message { font-family: var(--sans); font-size: 14px; color: var(--ink); }
-.rd-lock.is-wrong .rd-lock__message { color: var(--ink); font-weight: 400; }
 .rd-teaser { max-width: 760px; padding-top: clamp(64px, 9vw, 120px); }
 .rd-teaser__stats { border-top: 0; padding-top: 0; gap: 16px; }
 .rd-teaser__stats div { background: var(--tile); border-radius: 9px; padding: 20px 20px 22px; }
