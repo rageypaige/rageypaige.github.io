@@ -93,7 +93,7 @@ html {
     font-style: italic;
 }
 
-/* the field and its button sit together in one pill */
+/* the field sits on one line, with the button at its end */
 .rd-lock__form {
     max-width: 400px;
     margin: 40px auto 0;
@@ -111,21 +111,21 @@ html {
 .rd-lock__row {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 6px 6px 22px;
-    border: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
-    border-radius: 999px;
-    transition: border-color .2s;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
 }
 
+/* the line thickens while you type, since the field itself has no outline */
 .rd-lock__row:focus-within {
-    border-color: var(--ink);
+    border-bottom-width: 3px;
+    margin-bottom: -1px;
 }
 
 .rd-lock__input {
     flex: 1 1 auto;
     min-width: 0;
-    padding: 10px 0;
+    padding: 10px 2px;
     background: none;
     border: 0;
     border-radius: 0;
