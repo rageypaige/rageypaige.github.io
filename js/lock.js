@@ -15,6 +15,11 @@
     var message = form.querySelector('.rd-lock__message');
     var cat = lock.querySelector('.rd-lock__cat');
     var payload = JSON.parse(payloadEl.textContent);
+    // the cat-lock's lines boil like the rest of the site's drawings (boil lives in site.js)
+    document.addEventListener('DOMContentLoaded', function () {
+        var svg = cat && cat.querySelector('svg');
+        if (svg && typeof boil === 'function') boil(svg);
+    });
     // Pages locked as a group share a key, so one unlock opens them all for the visit.
     var STORE_KEY = 'rd-unlock:' + (payload.group || location.pathname);
 
@@ -113,9 +118,9 @@
             .then(function (b) { bits = b; return open(b); })
             .then(function (html) {
                 try { sessionStorage.setItem(STORE_KEY, b64(bits)); } catch (err) { /* no-op */ }
-                cat.textContent = 'ᓚ₍ ^ω^₎';
+                lock.classList.add('is-open'); // the shackle swings open and the cat smiles
                 message.textContent = 'Come on in.';
-                setTimeout(function () { show(html); }, 450);
+                setTimeout(function () { show(html); }, 750);
             }, function () {
                 input.disabled = button.disabled = false;
                 input.value = '';

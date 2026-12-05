@@ -3,6 +3,9 @@
 
 Usage:  python3 tools/add_preview.py petro-offer-hub.html [more pages...]
 
+Also rebuilds a lock page that has no preview, so a change to tools/lock-template.html
+can be rolled out to every locked page without the password.
+
 Someone without the password still sees the case study's header and results, then the
 password box for the full story. Each page's preview lives in tools/previews/ under the
 same name; it's public, so keep it to what's fine to show. The file has two parts,
@@ -38,9 +41,13 @@ def apply(html, preview):
     html = html.replace('    <!-- LOCK -->', indent(teaser) + '\n\n    <!-- LOCK -->', 1)
     html = html.replace('<main class="rd-lock rd-anim" style="--rd-delay: 120ms">',
                         '<main class="rd-lock rd-lock--after-teaser rd-anim" style="--rd-delay: 380ms">', 1)
-    html = re.sub(r'(<span class="rd-lock__cat"[^\n]*\n).*?\n(\s*<form )',
-                  lambda m: m.group(1) + '\n'.join('        ' + l.strip() for l in lock_text.strip().splitlines()) + '\n\n' + m.group(2),
-                  html, count=1, flags=re.S)
+    # the preview already names the project, so the lock drops its kicker, and takes the
+    # preview's own heading and note in place of the template's
+    title = re.search(r'<h2 class="rd-lock__title">.*?</h2>', lock_text, re.S).group(0)
+    note = re.search(r'<p class="rd-lock__note">.*?</p>', lock_text, re.S).group(0)
+    html = re.sub(r'\n\s*<p class="rd-lock__kicker">.*?</p>', '', html, count=1)
+    html = re.sub(r'<h1 class="rd-lock__title">.*?</h1>', lambda m: title, html, count=1, flags=re.S)
+    html = re.sub(r'<p class="rd-lock__note">No password\?.*?</p>', lambda m: note, html, count=1, flags=re.S)
     # don't jump straight to the password box and skip past the preview
     html = html.replace(' required autofocus>', ' required>', 1)
     return html
@@ -58,10 +65,11 @@ def rebuild(page):
             .replace('__TITLE_URL__', urllib.parse.quote(title))
             .replace('__TITLE__', title)
             .replace('__SOURCE__', source))
-    html = apply(html, open(preview_path(page), encoding='utf-8').read())
+    if os.path.exists(preview_path(page)):
+        html = apply(html, open(preview_path(page), encoding='utf-8').read())
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write(html)
-    print('Preview added to', page)
+    print('Rebuilt', page, 'with its preview' if os.path.exists(preview_path(page)) else '(no preview)')
 
 
 if __name__ == '__main__':
