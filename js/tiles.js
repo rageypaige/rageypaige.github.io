@@ -196,3 +196,12 @@
     }
   })();
 })();
+
+/* Design system: card components from the system drift past in three columns (the motion itself is
+   CSS, in css/tiles.css). This only lets it run while the tile is on screen. With reduced motion it
+   stays still. */
+(() => {
+  const tile = document.querySelector('[data-live="ds"]');
+  if (!tile || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => tile.classList.toggle('on', e.isIntersecting), { threshold: 0.1 }).observe(tile);
+})();

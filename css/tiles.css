@@ -1,4 +1,4 @@
-/* Live tiles on the homepage: Petro-Points Platinum, Passkeys, Duet Booth and Petro-Canada × WestJet.
+/* Live tiles on the homepage: Petro-Points Platinum, Passkeys, the design system, Duet Booth and Petro-Canada × WestJet.
    The animations are in js/tiles.js. */
 
 /* Petro-Points Platinum tile: the full phone, a zoom into the litre tracker,
@@ -105,4 +105,18 @@
 .wj-tile.peek .wj-ink { transform: translateY(-15.11cqh); }
 .wj-print .lockup { flex-direction: column; align-items: center; gap: .08em; font-size: clamp(18px, 5.2cqw, 46px); }
 .wj-line2 { display: flex; align-items: baseline; gap: .3em; }
-@container (max-width: 480px) { 
+
+/* Design system tile: real card components from the system drift past in three columns, the middle one
+   the other way, each card fading in at one edge and out at the other. Each track holds its cards twice,
+   so sliding it by half loops seamlessly. Moves only while the tile is on screen (js/tiles.js adds .on);
+   still under reduced motion. */
+.ds-cards { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 25%); justify-content: center; column-gap: 3.6%; }
+.ds-col { overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
+.ds-track { display: block; animation: ds-drift var(--dur, 32s) linear var(--delay, 0s) infinite paused; will-change: transform; }
+.ds-col--down .ds-track { animation-direction: reverse; }
+.ds-tile.on .ds-track { animation-play-state: running; }
+.card__img .ds-track img { position: static; display: block; width: 100%; height: auto; padding-bottom: 9%; box-sizing: content-box; }
+@keyframes ds-drift { to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ds-track { animation: none; } .ds-col--down .ds-track { transform: translateY(-20%); } }

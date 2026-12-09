@@ -574,7 +574,8 @@ html:not(.js) .rd-cs-embed iframe {
 
 /* breathing room when copy follows a row of cards or a decision */
 .rd-cs-section .rd-cs-cards + p,
-.rd-cs-section .rd-cs-decision + p {
+.rd-cs-section .rd-cs-decision + p,
+.rd-cs-section .rd-cs-media + p {
     margin-top: 32px;
 }
 
