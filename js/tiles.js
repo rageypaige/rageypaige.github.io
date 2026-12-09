@@ -197,26 +197,11 @@
   })();
 })();
 
-/* Design system: the home screen in light mode beside a hand-drawn switch. The switch flips, the
-   dark theme spreads across the screen, it holds, then flips back. Plays only while the tile is on
-   screen. With reduced motion it shows dark mode, still. */
+/* Design system: card components from the system drift past in three columns (the motion itself is
+   CSS, in css/tiles.css). This only lets it run while the tile is on screen. With reduced motion it
+   stays still. */
 (() => {
   const tile = document.querySelector('[data-live="ds"]');
-  if (!tile) return;
-  const sw = tile.querySelector('.ds-switch');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tile.classList.add('dark'); return; }
-  if (typeof boil === 'function') boil(sw);
-
-  let visible = false;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.35 }).observe(tile);
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const wait = async (ms) => { await sleep(ms); while (!visible || document.hidden) await sleep(250); };
-
-  (async () => {
-    await wait(0); await wait(1800);                 // out of step with its neighbours
-    for (;;) {
-      tile.classList.add('dark'); await wait(1150 + 2600);     // flip to dark, hold
-      tile.classList.remove('dark'); await wait(1150 + 2400);  // and back to light
-    }
-  })();
+  if (!tile || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => tile.classList.toggle('on', e.isIntersecting), { threshold: 0.1 }).observe(tile);
 })();
