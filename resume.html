@@ -63,6 +63,9 @@
             font-family: 'Inter Resume', 'Inter', sans-serif;
             font-size: 9pt;
             line-height: 1.45;
+            /* Inter's contextual alternates swap brackets, dashes and × next to capitals for glyphs
+               with no text behind them, which applicant tracking systems read as junk */
+            font-feature-settings: 'calt' 0, 'case' 0;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
